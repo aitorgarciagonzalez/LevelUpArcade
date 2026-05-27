@@ -1,0 +1,82 @@
+package controller;
+
+import java.io.IOException;
+
+import service.LlmService;
+import view.MenuPrincipalView;
+import view.UtilidadesView;
+
+public class MenuPrincipalController {
+
+    private MenuPrincipalView view;
+    private LlmService llm;
+
+    public MenuPrincipalController() {
+        this.view = new MenuPrincipalView();
+        this.llm = new LlmService();
+    }
+
+    public void iniciar() throws IOException {
+
+        boolean salir = false;
+
+        while (!salir) {
+
+            view.mostrarMenu();
+            int opcion = view.leerOpcion();
+
+            switch (opcion) {
+
+                case 1:
+                    // Gestión de productos
+                    // productoController.gestionarProductos();
+                    break;
+
+                case 2:
+                    // Gestión de clientes
+                    // clienteController.gestionarClientes();
+                    break;
+
+                case 3:
+                    // Listar categorías
+                    break;
+
+                case 4:
+                    // Listar proveedores
+                    break;
+
+                case 5:
+                    System.out.println("Saliendo del sistema...");
+                    salir = true;
+                    break;
+
+                // -------------------------
+                // OPCIONES DE INTELIGENCIA ARTIFICIAL
+                // -------------------------
+
+                case 6:
+                    String nombre = UtilidadesView.pedirTexto("Nombre del producto: ");
+                    String descripcion = llm.enviarPrompt(
+                            "Genera una descripción profesional para el producto: " + nombre
+                    );
+                    System.out.println("\nDescripción generada por IA:");
+                    System.out.println(descripcion);
+                    break;
+
+                case 7:
+                    String datos = UtilidadesView.pedirTexto("Introduce características del producto: ");
+                    String categoria = llm.enviarPrompt(
+                            "Sugiere una categoría adecuada para este producto: " + datos
+                    );
+                    System.out.println("\nCategoría sugerida por IA:");
+                    System.out.println(categoria);
+                    break;
+
+                default:
+                    System.out.println("Opción no válida.");
+                    break;
+            }
+        }
+    }
+}
+

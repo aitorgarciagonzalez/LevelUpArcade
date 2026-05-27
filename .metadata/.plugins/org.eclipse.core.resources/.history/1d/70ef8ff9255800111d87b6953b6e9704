@@ -1,0 +1,10 @@
+package main;
+
+import controller.MenuPrincipalController;
+
+public class Main {
+    public static void main(String[] args) {
+        MenuPrincipalController controller = new MenuPrincipalController();
+        controller.iniciar();
+    }
+}

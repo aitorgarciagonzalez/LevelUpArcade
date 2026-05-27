@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<list key="findhistory">
+			<item value="public static String ocultaVocales(String cadena) {&#x0A;    String resultado = &quot;&quot;;&#x0A;    String vocales = &quot;aeiouAEIOU&quot;;&#x0A;&#x0A;    for (int i = 0; i &lt; cadena.length(); i++) {&#x0A;        char c = cadena.charAt(i);&#x0A;        if (vocales.indexOf(c) != -1) {&#x0A;            resultado += &quot;*&quot;;&#x0A;        } else {&#x0A;            resultado += c;&#x0A;        }&#x0A;    }&#x0A;    return resultado;&#x0A;}"/>
+		</list>
+	</section>
+</section>

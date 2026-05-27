@@ -1,0 +1,21 @@
+package test;
+
+import dao.DBConnection;
+import org.junit.jupiter.api.Test;
+import java.sql.Connection;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Prueba básica para verificar que la conexión a la base de datos funciona.
+ */
+public class DBConnectionTest {
+
+    @Test
+    public void testConexion() {
+        assertDoesNotThrow(() -> {
+            Connection conn = DBConnection.getConnection();
+            assertNotNull(conn);
+        });
+    }
+}

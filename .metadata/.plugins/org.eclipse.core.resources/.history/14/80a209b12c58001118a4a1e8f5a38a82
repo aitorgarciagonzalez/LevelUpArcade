@@ -1,0 +1,33 @@
+package controller;
+
+import dao.CategoriaDAO;
+import model.Categoria;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+/**
+ * Controlador encargado de gestionar la lógica relacionada
+ * con las categorías del sistema.
+ */
+public class CategoriaController {
+
+    private CategoriaDAO categoriaDAO;
+
+    /**
+     * Constructor que recibe la conexión y crea el DAO.
+     */
+    public CategoriaController() {
+        this.categoriaDAO = new CategoriaDAO(conn);
+    }
+
+    /**
+     * Devuelve todas las categorías registradas.
+     * @return lista de categorías
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Categoria> listarCategorias() throws SQLException {
+        return categoriaDAO.listar();
+    }
+}

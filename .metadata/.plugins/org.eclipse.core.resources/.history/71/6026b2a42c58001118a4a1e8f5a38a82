@@ -1,0 +1,57 @@
+package dao;
+
+import model.Cliente;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * DAO encargado de gestionar los clientes.
+ */
+public class ClienteDAO {
+
+    private Connection conn;
+
+    public ClienteDAO(Connection conn) {
+        this.conn = conn;
+    }
+
+    /**
+     * Inserta un nuevo cliente en la base de datos.
+     * @param c cliente a insertar
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void insertar(Cliente c) throws SQLException {
+        String sql = "INSERT INTO cliente (nombre, telefono, email, direccion) VALUES (?, ?, ?, ?)";
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setString(1, c.getNombre());
+        stmt.setString(2, c.getTelefono());
+        stmt.setString(3, c.getEmail());
+        stmt.setString(4, c.getDireccion());
+        stmt.executeUpdate();
+    }
+
+    /**
+     * Lista todos los clientes registrados.
+     * @return lista de clientes
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Cliente> listar() throws SQLException {
+        List<Cliente> lista = new ArrayList<>();
+        String sql = "SELECT * FROM cliente";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql);
+
+        while (rs.next()) {
+            lista.add(new Cliente(
+                rs.getInt("id_cliente"),
+                rs.getString("nombre"),
+                rs.getString("telefono"),
+                rs.getString("email"),
+                rs.getString("direccion")
+            ));
+        }
+        return lista;
+    }
+}
+

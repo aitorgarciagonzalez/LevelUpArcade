@@ -1,0 +1,31 @@
+package dao;
+
+import model.Usuario;
+import java.sql.*;
+
+public class UsuarioDAO {
+
+    private Connection conn;
+
+    public UsuarioDAO(Connection conn) {
+        this.conn = conn;
+    }
+
+    public Usuario login(String username, String passwordHash) throws SQLException {
+        String sql = "SELECT * FROM usuario WHERE username = ? AND password_hash = ?";
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setString(1, username);
+        stmt.setString(2, passwordHash);
+        ResultSet rs = stmt.executeQuery();
+
+        if (rs.next()) {
+            return new Usuario(
+                rs.getInt("id_usuario"),
+                rs.getString("username"),
+                rs.getString("password_hash"),
+                rs.getString("rol")
+            );
+        }
+        return null;
+    }
+}

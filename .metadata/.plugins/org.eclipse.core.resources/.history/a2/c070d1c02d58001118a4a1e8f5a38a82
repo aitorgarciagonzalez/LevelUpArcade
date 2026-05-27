@@ -1,0 +1,41 @@
+package dao;
+
+import model.Proveedor;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * DAO encargado de gestionar los proveedores.
+ */
+public class ProveedorDAO {
+
+    private Connection conn;
+
+    public ProveedorDAO(Connection conn) {
+        this.conn = conn;
+    }
+
+    /**
+     * Lista todos los proveedores registrados.
+     * @return lista de proveedores
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Proveedor> listar() throws SQLException {
+        List<Proveedor> lista = new ArrayList<>();
+        String sql = "SELECT * FROM proveedor";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql);
+
+        while (rs.next()) {
+            lista.add(new Proveedor(
+                rs.getInt("id_proveedor"),
+                rs.getString("nombre"),
+                rs.getString("telefono"),
+                rs.getString("email")
+            ));
+        }
+        return lista;
+    }
+}
+

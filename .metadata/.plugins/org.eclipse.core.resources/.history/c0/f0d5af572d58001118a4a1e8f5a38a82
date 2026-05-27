@@ -1,0 +1,76 @@
+package dao;
+
+import model.Producto;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * DAO encargado de gestionar todas las operaciones CRUD
+ * relacionadas con la entidad Producto.
+ */
+public class ProductoDAO {
+
+    private Connection conn;
+
+    /**
+     * Constructor que recibe la conexión activa.
+     */
+    public ProductoDAO(Connection conn) {
+        this.conn = conn;
+    }
+
+    /**
+     * Inserta un nuevo producto en la base de datos.
+     * @param p Producto a insertar
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void insertar(Producto p) throws SQLException {
+        String sql = "INSERT INTO producto (nombre, precio, stock, id_categoria, id_proveedor, descripcion) VALUES (?, ?, ?, ?, ?, ?)";
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setString(1, p.getNombre());
+        stmt.setDouble(2, p.getPrecio());
+        stmt.setInt(3, p.getStock());
+        stmt.setInt(4, p.getIdCategoria());
+        stmt.setInt(5, p.getIdProveedor());
+        stmt.setString(6, p.getDescripcion());
+        stmt.executeUpdate();
+    }
+
+    /**
+     * Devuelve una lista con todos los productos registrados.
+     * @return lista de productos
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Producto> listar() throws SQLException {
+        List<Producto> lista = new ArrayList<>();
+        String sql = "SELECT * FROM producto";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql);
+
+        while (rs.next()) {
+            lista.add(new Producto(
+                rs.getInt("id_producto"),
+                rs.getString("nombre"),
+                rs.getDouble("precio"),
+                rs.getInt("stock"),
+                rs.getInt("id_categoria"),
+                rs.getInt("id_proveedor"),
+                rs.getString("descripcion")
+            ));
+        }
+        return lista;
+    }
+
+    /**
+     * Elimina un producto por su ID.
+     * @param id ID del producto a eliminar
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void eliminar(int id) throws SQLException {
+        String sql = "DELETE FROM producto WHERE id_producto = ?";
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setInt(1, id);
+        stmt.executeUpdate();
+    }
+}

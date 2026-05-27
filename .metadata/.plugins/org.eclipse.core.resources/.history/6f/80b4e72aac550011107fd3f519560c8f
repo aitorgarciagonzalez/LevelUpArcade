@@ -1,0 +1,50 @@
+package controller;
+
+import dao.ProductoDAO;
+import dao.LogDAO;
+import model.Producto;
+import model.Log;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class ProductoController {
+
+    private ProductoDAO productoDAO;
+    private LogDAO logDAO;
+
+    public ProductoController(Connection conn) {
+        this.productDAO = new ProductoDAO(conn);
+        this.logDAO = new LogDAO(conn);
+    }
+
+    public void crearProducto(Producto p, int idUsuario) throws SQLException {
+        productoDAO.insertar(p);
+
+        logDAO.registrar(new Log(
+                0,
+                idUsuario,
+                LocalDateTime.now(),
+                "CREAR PRODUCTO",
+                "Producto creado: " + p.getNombre()
+        ));
+    }
+
+    public List<Producto> listarProductos() throws SQLException {
+        return productoDAO.listar();
+    }
+
+    public void eliminarProducto(int idProducto, int idUsuario) throws SQLException {
+        productoDAO.eliminar(idProducto);
+
+        logDAO.registrar(new Log(
+                0,
+                idUsuario,
+                LocalDateTime.now(),
+                "ELIMINAR PRODUCTO",
+                "ID eliminado: " + idProducto
+        ));
+    }
+}

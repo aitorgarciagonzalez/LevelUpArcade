@@ -1,0 +1,12 @@
+package main;
+
+import controller.MenuPrincipalController;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+    	System.setProperty("OPENROUTER_API_KEY", "TU_API_KEY_AQUI");
+
+        MenuPrincipalController controller = new MenuPrincipalController();
+        controller.iniciar();
+    }
+}

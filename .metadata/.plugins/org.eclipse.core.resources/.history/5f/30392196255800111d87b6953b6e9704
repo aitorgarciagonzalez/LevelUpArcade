@@ -1,0 +1,38 @@
+package test;
+
+import dao.DBConnection;
+import dao.ClienteDAO;
+import model.Cliente;
+import org.junit.jupiter.api.*;
+
+import java.sql.Connection;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Pruebas del DAO de clientes.
+ */
+public class ClienteDAOTest {
+
+    private static Connection conn;
+    private static ClienteDAO clienteDAO;
+
+    @BeforeAll
+    public static void setup() throws Exception {
+        conn = DBConnection.getConnection();
+        clienteDAO = new ClienteDAO(conn);
+    }
+
+    @Test
+    public void testInsertarCliente() throws Exception {
+        Cliente c = new Cliente(0, "ClienteTest", "600000000", "test@mail.com", "Calle Falsa 123");
+        assertDoesNotThrow(() -> clienteDAO.insertar(c));
+    }
+
+    @Test
+    public void testListarClientes() throws Exception {
+        List<Cliente> lista = clienteDAO.listar();
+        assertNotNull(lista);
+    }
+}

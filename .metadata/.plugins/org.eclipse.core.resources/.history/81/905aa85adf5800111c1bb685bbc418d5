@@ -1,0 +1,45 @@
+package view;
+
+import java.util.Scanner;
+
+/**
+ * Vista encargada de gestionar la interacción del usuario
+ * durante el proceso de inicio de sesión.
+ */
+public class LoginView {
+
+    private Scanner sc = new Scanner(System.in);
+
+    /**
+     * Solicita el nombre de usuario al operador.
+     * @return nombre de usuario introducido
+     */
+    public String pedirUsername() {
+        System.out.print("Usuario: ");
+        return sc.nextLine();
+    }
+
+    /**
+     * Solicita la contraseña al operador.
+     * @return contraseña introducida
+     */
+    public String pedirPassword() {
+        System.out.print("Contraseña: ");
+        return sc.nextLine();
+    }
+
+    /**
+     * Muestra un mensaje de error cuando las credenciales no son válidas.
+     */
+    public void mostrarErrorLogin() {
+        System.out.println("❌ Credenciales incorrectas.");
+    }
+
+    /**
+     * Muestra un mensaje de bienvenida tras un login correcto.
+     * @param username nombre del usuario autenticado
+     */
+    public void mostrarBienvenida(String username) {
+        System.out.println("✔ Bienvenido, " + username);
+    }
+}

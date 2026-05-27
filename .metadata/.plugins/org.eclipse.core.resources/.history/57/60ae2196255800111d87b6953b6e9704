@@ -1,0 +1,31 @@
+package test;
+
+import controller.ProductoController;
+import dao.DBConnection;
+import model.Producto;
+import org.junit.jupiter.api.*;
+
+import java.sql.Connection;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Pruebas del controlador de productos.
+ */
+public class ProductoControllerTest {
+
+    private static Connection conn;
+    private static ProductoController controller;
+
+    @BeforeAll
+    public static void setup() throws Exception {
+        conn = DBConnection.getConnection();
+        controller = new ProductoController(conn);
+    }
+
+    @Test
+    public void testCrearProducto() {
+        Producto p = new Producto(0, "ProductoControllerTest", 5.99, 5, 1, 1, "Test");
+        assertDoesNotThrow(() -> controller.crearProducto(p, 1));
+    }
+}

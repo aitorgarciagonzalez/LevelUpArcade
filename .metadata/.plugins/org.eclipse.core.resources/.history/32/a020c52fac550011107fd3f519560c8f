@@ -1,0 +1,21 @@
+package controller;
+
+import dao.CategoriaDAO;
+import model.Categoria;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+public class CategoriaController {
+
+    private CategoriaDAO categoriaDAO;
+
+    public CategoriaController(Connection conn) {
+        this.categoriaDAO = new CategoriaDAO(conn);
+    }
+
+    public List<Categoria> listarCategorias() throws SQLException {
+        return categoriaDAO.listar();
+    }
+}

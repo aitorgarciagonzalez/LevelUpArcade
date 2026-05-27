@@ -1,0 +1,38 @@
+package test;
+
+import dao.DBConnection;
+import dao.ProductoDAO;
+import model.Producto;
+import org.junit.jupiter.api.*;
+
+import java.sql.Connection;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Pruebas del DAO de productos.
+ */
+public class ProductoDAOTest {
+
+    private static Connection conn;
+    private static ProductoDAO productoDAO;
+
+    @BeforeAll
+    public static void setup() throws Exception {
+        conn = DBConnection.getConnection();
+        productoDAO = new ProductoDAO(conn);
+    }
+
+    @Test
+    public void testInsertarProducto() throws Exception {
+        Producto p = new Producto(0, "TestProducto", 9.99, 10, 1, 1, "Producto de prueba");
+        assertDoesNotThrow(() -> productoDAO.insertar(p));
+    }
+
+    @Test
+    public void testListarProductos() throws Exception {
+        List<Producto> lista = productoDAO.listar();
+        assertNotNull(lista);
+    }
+}

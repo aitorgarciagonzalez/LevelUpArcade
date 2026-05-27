@@ -1,0 +1,78 @@
+package controller;
+
+import dao.ProductoDAO;
+import dao.LogDAO;
+import model.Producto;
+import model.Log;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * Controlador encargado de gestionar la lógica de negocio
+ * relacionada con los productos del sistema.
+ * Se apoya en ProductoDAO para el acceso a datos y en LogDAO
+ * para registrar las acciones realizadas.
+ */
+public class ProductoController {
+
+    private ProductoDAO productoDAO;
+    private LogDAO logDAO;
+
+    /**
+     * Constructor que inicializa los DAOs necesarios.
+     * @param conn conexión activa a la base de datos
+     */
+    public ProductoController(Connection conn) {
+        this.productoDAO = new ProductoDAO(conn);
+        this.logDAO = new LogDAO(conn);
+    }
+
+    /**
+     * Crea un nuevo producto en la base de datos y registra la acción.
+     * @param p producto a crear
+     * @param idUsuario usuario que realiza la acción
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void crearProducto(Producto p, int idUsuario) throws SQLException {
+        productoDAO.insertar(p);
+
+        logDAO.registrar(new Log(
+                0,
+                idUsuario,
+                LocalDateTime.now(),
+                "CREAR PRODUCTO",
+                "Producto creado: " + p.getNombre()
+        ));
+    }
+
+    /**
+     * Obtiene la lista completa de productos.
+     * @return lista de productos
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Producto> listarProductos() throws SQLException {
+        return productoDAO.listar();
+    }
+
+    /**
+     * Elimina un producto por su ID y registra la acción.
+     * @param idProducto ID del producto a eliminar
+     * @param idUsuario usuario que realiza la acción
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void eliminarProducto(int idProducto, int idUsuario) throws SQLException {
+        productoDAO.eliminar(idProducto);
+
+        logDAO.registrar(new Log(
+                0,
+                idUsuario,
+                LocalDateTime.now(),
+                "ELIMINAR PRODUCTO",
+                "ID eliminado: " + idProducto
+        ));
+    }
+}
+

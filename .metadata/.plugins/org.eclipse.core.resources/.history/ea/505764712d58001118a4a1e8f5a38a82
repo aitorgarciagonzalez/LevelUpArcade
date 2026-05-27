@@ -1,0 +1,64 @@
+package model;
+
+/**
+ * Representa un producto dentro del inventario.
+ * Contiene información básica como nombre, precio, stock,
+ * categoría, proveedor y descripción.
+ */
+public class Producto {
+
+    private int idProducto;      // Identificador único del producto
+    private String nombre;       // Nombre del producto
+    private double precio;       // Precio del producto
+    private int stock;           // Cantidad disponible
+    private int idCategoria;     // Categoría a la que pertenece
+    private int idProveedor;     // Proveedor que lo suministra
+    private String descripcion;  // Descripción del producto
+
+    /** Constructor vacío */
+    public Producto() {}
+
+    /** Constructor completo */
+    public Producto(int idProducto, String nombre, double precio, int stock,
+                    int idCategoria, int idProveedor, String descripcion) {
+        this.idProducto = idProducto;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.stock = stock;
+        this.idCategoria = idCategoria;
+        this.idProveedor = idProveedor;
+        this.descripcion = descripcion;
+    }
+
+    // Getters y setters
+    public int getIdProducto() { return idProducto; }
+    public void setIdProducto(int idProducto) { this.idProducto = idProducto; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public double getPrecio() { return precio; }
+    public void setPrecio(double precio) { this.precio = precio; }
+
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
+
+    public int getIdCategoria() { return idCategoria; }
+    public void setIdCategoria(int idCategoria) { this.idCategoria = idCategoria; }
+
+    public int getIdProveedor() { return idProveedor; }
+    public void setIdProveedor(int idProveedor) { this.idProveedor = idProveedor; }
+
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + precio + "€)";
+    }
+
+	public void setId(int int1) {
+		// TODO Auto-generated method stub
+		
+	}
+}

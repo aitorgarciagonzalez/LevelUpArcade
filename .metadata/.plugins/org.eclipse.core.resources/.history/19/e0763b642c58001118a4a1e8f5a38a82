@@ -1,0 +1,56 @@
+package controller;
+
+import dao.ClienteDAO;
+import dao.LogDAO;
+import model.Cliente;
+import model.Log;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * Controlador encargado de gestionar la lógica de negocio
+ * relacionada con los clientes.
+ */
+public class ClienteController {
+
+    private ClienteDAO clienteDAO;
+    private LogDAO logDAO;
+
+    /**
+     * Constructor que inicializa los DAOs necesarios.
+     */
+    public ClienteController(Connection conn) {
+        this.clienteDAO = new ClienteDAO(conn);
+        this.logDAO = new LogDAO(conn);
+    }
+
+    /**
+     * Inserta un nuevo cliente y registra la acción.
+     * @param c cliente a insertar
+     * @param idUsuario usuario que realiza la acción
+     * @throws SQLException si ocurre un error SQL
+     */
+    public void crearCliente(Cliente c, int idUsuario) throws SQLException {
+        clienteDAO.insertar(c);
+
+        logDAO.registrar(new Log(
+                0,
+                idUsuario,
+                LocalDateTime.now(),
+                "CREAR CLIENTE",
+                "Cliente creado: " + c.getNombre()
+        ));
+    }
+
+    /**
+     * Devuelve todos los clientes registrados.
+     * @return lista de clientes
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Cliente> listarClientes() throws SQLException {
+        return clienteDAO.listar();
+    }
+}

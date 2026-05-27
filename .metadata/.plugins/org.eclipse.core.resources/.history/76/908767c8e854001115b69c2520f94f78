@@ -1,0 +1,13 @@
+package dao;
+
+public class DBConnection {
+
+    private static final String URL = "jdbc:mysql://IP_DEL_SERVIDOR:3306/levelup_arcade";
+    private static final String USER = "";
+    private static final String PASS = "TuPasswordSegura123";
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
+}
+

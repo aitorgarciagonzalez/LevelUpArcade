@@ -1,0 +1,47 @@
+package view;
+
+import model.Cliente;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Vista encargada de gestionar la interacción con el usuario
+ * en todo lo relacionado con clientes.
+ */
+public class ClienteView {
+
+    private Scanner sc = new Scanner(System.in);
+
+    /**
+     * Solicita los datos necesarios para crear un cliente.
+     * @return objeto Cliente con los datos introducidos
+     */
+    public Cliente pedirDatosCliente() {
+        System.out.println("\n--- Crear Cliente ---");
+
+        System.out.print("Nombre: ");
+        String nombre = sc.nextLine();
+
+        System.out.print("Teléfono: ");
+        String telefono = sc.nextLine();
+
+        System.out.print("Email: ");
+        String email = sc.nextLine();
+
+        System.out.print("Dirección: ");
+        String direccion = sc.nextLine();
+
+        return new Cliente(0, nombre, telefono, email, direccion);
+    }
+
+    /**
+     * Muestra una lista de clientes.
+     * @param clientes lista de clientes
+     */
+    public void mostrarClientes(List<Cliente> clientes) {
+        System.out.println("\n--- LISTADO DE CLIENTES ---");
+        for (Cliente c : clientes) {
+            System.out.println(c.getIdCliente() + " | " + c.getNombre() + " | " + c.getTelefono());
+        }
+    }
+}

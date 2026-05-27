@@ -1,0 +1,33 @@
+package controller;
+
+import dao.ProveedorDAO;
+import model.Proveedor;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+/**
+ * Controlador encargado de gestionar la lógica relacionada
+ * con los proveedores del sistema.
+ */
+public class ProveedorController {
+
+    private ProveedorDAO proveedorDAO;
+
+    /**
+     * Constructor que inicializa el DAO.
+     */
+    public ProveedorController(Connection conn) {
+        this.proveedorDAO = new ProveedorDAO(conn);
+    }
+
+    /**
+     * Devuelve todos los proveedores registrados.
+     * @return lista de proveedores
+     * @throws SQLException si ocurre un error SQL
+     */
+    public List<Proveedor> listarProveedores() throws SQLException {
+        return proveedorDAO.listar();
+    }
+}

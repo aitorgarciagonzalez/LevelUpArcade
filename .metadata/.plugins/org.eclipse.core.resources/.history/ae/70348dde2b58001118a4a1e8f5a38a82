@@ -1,0 +1,62 @@
+package view;
+
+import model.Producto;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Vista encargada de gestionar la interacción con el usuario
+ * en todo lo relacionado con productos.
+ */
+public class ProductoView {
+
+    private Scanner sc = new Scanner(System.in);
+
+    /**
+     * Solicita los datos necesarios para crear un producto.
+     * @return objeto Producto con los datos introducidos
+     */
+    public Producto pedirDatosProducto() {
+        System.out.println("\n--- Crear Producto ---");
+
+        System.out.print("Nombre: ");
+        String nombre = sc.nextLine();
+
+        System.out.print("Precio: ");
+        double precio = Double.parseDouble(sc.nextLine());
+
+        System.out.print("Stock: ");
+        int stock = Integer.parseInt(sc.nextLine());
+
+        System.out.print("ID Categoría: ");
+        int idCategoria = Integer.parseInt(sc.nextLine());
+
+        System.out.print("ID Proveedor: ");
+        int idProveedor = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Descripción: ");
+        String descripcion = sc.nextLine();
+
+        return new Producto(0, nombre, precio, stock, idCategoria, idProveedor, descripcion);
+    }
+
+    /**
+     * Muestra una lista de productos en formato tabla.
+     * @param productos lista de productos
+     */
+    public void mostrarProductos(List<Producto> productos) {
+        System.out.println("\n--- LISTADO DE PRODUCTOS ---");
+        for (Producto p : productos) {
+            System.out.println(p.getIdProducto() + " | " + p.getNombre() + " | " + p.getPrecio() + "€ | Stock: " + p.getStock());
+        }
+    }
+
+    /**
+     * Solicita el ID de un producto para eliminarlo.
+     * @return ID del producto
+     */
+    public int pedirIdEliminar() {
+        System.out.print("ID del producto a eliminar: ");
+        return Integer.parseInt(sc.nextLine());
+    }
+}
